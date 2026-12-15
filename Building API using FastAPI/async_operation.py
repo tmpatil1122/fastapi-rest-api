@@ -1,0 +1,31 @@
+import time
+import asyncio
+from timeit import default_timer as timer
+
+def run_task_sync(name, second):
+    print(f"{name} starts at : {timer()}")
+    time.sleep(second)
+    print(f"{name} completed at : {timer()}")
+
+start=timer()
+run_task_sync("Task1",2)
+run_task_sync("Task2",1)
+run_task_sync("Task3",3)
+print(f"\n total time taken : {timer()-start:.2f}s'")
+
+# async operation
+async def run_task(name,seconds):
+    print(f"{name} started at:{timer()}")
+    await asyncio.sleep(seconds)
+    print(f"{name} completed at : {timer()}")
+
+async def main():
+    start=timer()
+    await asyncio.gather(
+        run_task("Task1",2),
+        run_task("Task2",1),
+        run_task("Task3",3),
+    )
+    print(f"\n Total time taken : {timer()-start:.2f}s'")
+
+asyncio.run(main())
